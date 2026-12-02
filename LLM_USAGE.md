@@ -11,7 +11,7 @@ Nhóm sử dụng ChatGPT (Codex) để gợi ý hướng làm bài, giải thí
 | Kiểm thử và đối chiếu kết quả | Hỗ trợ chạy kiểm tra Q5–Q6, rà mã và đối chiếu đầu ra đã lưu. Kiểm tra bảng tổng hợp Q6 dùng đúng số đếm của mô hình được chọn và hiển thị F1 cạnh mốc so sánh. | Nghiêm, Kiệt, Nam |
 | Hoàn thiện tài liệu và xử lý lỗi Git | Đối chiếu cấu trúc repo với yêu cầu bài nộp, chỉnh hướng dẫn đặt dữ liệu và chạy notebook trong README. Giải thích lỗi push và hướng dẫn xử lý xung đột notebook khi rebase. | Nghiêm, Nam |
 | Tìm hiểu thuật ngữ và công thức | Tìm nguồn tra cứu thuật, gợi ý công thức và tối ưu. | Nghiêm, Nam, Kiệt |
-| Tìm hiểu về học máy | Tìm kiếm và lựa chọn mô hình, giới thiệu cách hoạt động của một số mô hình (vd KNN, linear ,... . | Nghiêm, Kiệt |
+| Tìm hiểu về học máy | Tìm kiếm và lựa chọn mô hình, giới thiệu cách hoạt động của một số mô hình (vd KNN, linear ,...) . | Nghiêm, Kiệt |
 
 
 
