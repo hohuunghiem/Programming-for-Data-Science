@@ -15,4 +15,3 @@ Nhóm sử dụng ChatGPT (Codex) để gợi ý hướng làm bài, giải thí
 
 
 
-Mỗi thành viên chịu trách nhiệm rà soát phần mình sử dụng, đối chiếu với dữ liệu và kết quả trong notebook, và giải thích được các bước khi trình bày. Phần phản tư cá nhân do từng thành viên tự viết dựa trên trải nghiệm của mình.
