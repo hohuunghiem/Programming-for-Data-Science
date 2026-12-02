@@ -84,7 +84,7 @@ project-name/
 
 Large raw data files should not be committed to GitHub. Follow the dataset license and provide download instructions instead.
 
-## 5. Hướng dẫn sử dụng
+## 5. Usage Guide
 
 ### Bước 1. Cài môi trường
 
@@ -135,7 +135,7 @@ Bảng chi tiết và biểu đồ nằm trong [Notebook 02](notebooks/02_analys
 - **Độ nhạy với dự đoán sai lớn.** Một bản ghi có thể kéo MAE của Ridge B lên mạnh. Nên đọc MAE cùng trung vị sai số tuyệt đối (MedAE) và bảng sai số theo kích thước để hiểu cả trường hợp điển hình lẫn những ca sai lớn.
 - **Đánh đổi khi sàng lọc.** Q6 tạo được danh sách có tỷ lệ chọn đúng cao hơn chọn ngẫu nhiên, nhưng còn bỏ sót nhiều vật thể quay nhanh. Hướng tiếp theo là so sánh các ngưỡng chọn để cân bằng tỷ lệ chọn đúng và tỷ lệ tìm được vật thể đạt điều kiện.
 
-## 8. Phản tư cá nhân
+## 8. Individual Reflection
 
 ### Nguyễn Thành Nam — Q1, Q2
 
