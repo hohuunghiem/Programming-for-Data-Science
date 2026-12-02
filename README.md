@@ -87,47 +87,72 @@ project-name/
 
 Large raw data files should not be committed to GitHub. Follow the dataset license and provide download instructions instead.
 
-## 5. How to run
+## 5. Hướng dẫn sử dụng
 
-### Create the Conda environment
+### Bước 1. Cài môi trường
+
+Chạy các lệnh sau từ thư mục gốc của repo:
 
 ```bash
 conda env create -f environment.yml
 conda activate asteroid-pds
 python -m ipykernel install --user --name asteroid-pds --display-name "Python (asteroid-pds)"
-jupyter lab
 ```
 
-### Add the dataset
+Nếu đã tạo môi trường, chỉ cần chạy `conda activate asteroid-pds`.
 
-1. Tải [bản v328 trên Kaggle](https://www.kaggle.com/datasets/sakhawat18/asteroid-dataset/versions/328).
-2. Giải nén `dataset.csv` vào `data/raw/`. Có thể kiểm tra file bằng `sha256sum data/raw/dataset.csv` trên Linux hoặc WSL.
-3. Notebook 01 xuất các bảng vào `data/processed/`. Notebook 02 và 03 đọc CSV gốc, sau đó xử lý dữ liệu theo từng câu hỏi.
+### Bước 2. Đặt dữ liệu
 
-Q6 trong Notebook 03 dùng thêm [bản chu kỳ tự quay NASA/JPL](data/external/README.md) đã lưu trong repo.
+1. Tải [Asteroid Dataset v328 trên Kaggle](https://www.kaggle.com/datasets/sakhawat18/asteroid-dataset/versions/328).
+2. Giải nén và đặt file tại `data/raw/dataset.csv`.
+3. Trên Linux hoặc WSL, dùng `sha256sum data/raw/dataset.csv` để đối chiếu với mã SHA-256 ở mục 2.
 
-### Run notebooks in order
+Dữ liệu NASA/JPL bổ sung cho Q4 và Q6 đã có trong [`data/external/`](data/external/README.md).
 
-Mở từng notebook bằng kernel `asteroid-pds` và chọn **Restart Kernel and Run All Cells**.
+### Bước 3. Chạy notebook và xem kết quả
 
-1. [Thu thập, khám phá và tiền xử lý](notebooks/01_collection_exploration.ipynb)
-2. [Phân tích Q1–Q4](notebooks/02_analysis.ipynb)
-3. [Học máy Q5–Q6](notebooks/03_ml_question.ipynb)
+Mở repo trong VS Code có tiện ích Jupyter, hoặc chạy `jupyter lab` từ thư mục gốc. Chọn kernel **Python (asteroid-pds)** rồi chạy các notebook theo thứ tự dưới đây. Trong mỗi notebook, chạy các ô từ trên xuống.
 
-Khi chốt kết quả, chạy `conda list` để ghi phiên bản `python`, `pandas` và `scikit-learn` đã dùng. Đối chiếu số làm tròn giữa đầu ra notebook, README và slide của cùng lần chạy.
+| Thứ tự | Notebook | Kết quả |
+|---|---|---|
+| 1 | [Khám phá và tiền xử lý](notebooks/01_collection_exploration.ipynb) | Kiểm tra cấu trúc, tỷ lệ thiếu và dữ liệu sau làm sạch. Các bảng xuất ra nằm trong `data/processed/`. |
+| 2 | [Phân tích Q1–Q4](notebooks/02_analysis.ipynb) | Xem bảng, biểu đồ và kết luận dưới tiêu đề từng câu hỏi. |
+| 3 | [Học máy Q5–Q6](notebooks/03_ml_question.ipynb) | Xem sai số dự đoán đường kính và kết quả sàng lọc vật thể quay nhanh. |
+
+Để đối chiếu dự đoán Q5 với đường kính thật theo từng bản ghi test, mở `data/processed/q5_test_predictions.csv` sau khi chạy Notebook 03.
 
 ## 6. Key findings
 
-Nhóm bổ sung 3–5 phát hiện từ kết quả chạy chốt trong [Notebook 02](notebooks/02_analysis.ipynb) và [Notebook 03](notebooks/03_ml_question.ipynb), kèm số liệu và câu hỏi tương ứng.
+1. **Q1–Q2 — Đặc điểm quỹ đạo và tính chất vật lý.** Ở Q1, mối liên hệ giữa độ kéo dài quỹ đạo và khoảng cách tối thiểu giữa hai quỹ đạo (MOID) thay đổi theo lớp và độ nghiêng quỹ đạo. Chẳng hạn, ở nhóm MCA có độ nghiêng thấp, nhóm quỹ đạo kéo dài hơn có MOID trung vị thấp hơn **0,1048 AU**. Ở Q2, trong cả năm tầng độ sáng tuyệt đối `H` được xét, các vật thể ở vành đai ngoài có suất phản chiếu trung vị thấp hơn và đường kính trung vị lớn hơn các vật thể ở vành đai trong.
+2. **Q3 — Độ đầy đủ của dữ liệu vật lý.** Trong sáu nhóm đủ mẫu, OMB có tỷ lệ bản ghi đủ cả đường kính và suất phản chiếu cao nhất trước chuẩn hóa (**26,35%**). Khi áp cùng một cơ cấu `H` cho mọi nhóm, APO đứng đầu (**27,06%**). APO vẫn đứng đầu khi thử chia `H` thành 4, 5 hoặc 6 tầng.
+3. **Q4 — Suất phản chiếu theo nhóm phổ.** Trong ba khoảng đường kính đủ mẫu, nhóm C đều có tỷ lệ vật thể có suất phản chiếu dưới 0,10 cao hơn nhóm S. Chẳng hạn, với đường kính trên 10 đến 20 km, tỷ lệ là **77,50%** ở nhóm C và **1,25%** ở nhóm S.
+4. **Q5 — Dự đoán đường kính.** Trên 26.409 bản ghi test, thêm thông tin quỹ đạo vào cây tăng cường làm MAE giảm từ **1,6491 xuống 1,1073 km**, tương đương **32,86%**. Với Ridge, MAE trên test đầy đủ tăng mạnh do một ca sai số lớn. Khi loại vật thể `2336756` khỏi tập chấm của cả hai mô hình, mức giảm MAE của cây tăng cường vẫn khoảng **33%**, còn Ridge giảm khoảng **1%**.
+5. **Q6 — Sàng lọc vật thể quay nhanh.** Hồi quy tuyến tính có thêm đặc trưng từ K-Means chọn 1.458 vật thể trong tập test. Trong số được chọn, **68,0%** thực sự quay một vòng trong tối đa 8 giờ, so với **53,1%** kỳ vọng nếu chọn ngẫu nhiên. Danh sách này tìm được **27,5%** tổng số vật thể thực sự đạt ngưỡng.
+
+Bảng chi tiết và biểu đồ nằm trong [Notebook 02](notebooks/02_analysis.ipynb) và [Notebook 03](notebooks/03_ml_question.ipynb).
 
 ## 7. Limitations and future work
 
-Nhóm bổ sung hạn chế về dữ liệu, phương pháp và phạm vi áp dụng, cùng hướng phát triển tiếp theo.
+- **Dữ liệu thiếu và độ đại diện.** Ở Q5, trung vị `H` của nhóm thiếu đường kính là **17,1**, cao hơn **15,2** ở nhóm có số đo. Sai số trên tập test được tính từ các vật thể có đường kính thật. Cần đánh giá bằng số đo mới để biết mô hình dự đoán chính xác đến đâu với nhóm hiện chưa có đường kính.
+- **Phạm vi so sánh thống kê.** Q2 xét các vật thể có đủ số đo trong khoảng `11 ≤ H < 16`. Q3 và Q4 chỉ so sánh các nhóm hoặc khoảng đủ cỡ mẫu. Có thể thử mở rộng phạm vi `H`, thay đổi ngưỡng cỡ mẫu và kiểm tra xem kết luận có giữ nguyên không.
+- **Độ nhạy với dự đoán sai lớn.** Một bản ghi có thể kéo MAE của Ridge B lên mạnh. Nên đọc MAE cùng trung vị sai số tuyệt đối (MedAE) và bảng sai số theo kích thước để hiểu cả trường hợp điển hình lẫn những ca sai lớn.
+- **Đánh đổi khi sàng lọc.** Q6 tạo được danh sách có tỷ lệ chọn đúng cao hơn chọn ngẫu nhiên, nhưng còn bỏ sót nhiều vật thể quay nhanh. Hướng tiếp theo là so sánh các ngưỡng chọn để cân bằng tỷ lệ chọn đúng và tỷ lệ tìm được vật thể đạt điều kiện.
 
 ## 8. Phản tư cá nhân
 
-Nam, Nghiêm và Kiệt mỗi người tự ghi phần mình phụ trách, khó khăn và cách xử lý, điều đã học và cách đã sử dụng LLM.
+### Nguyễn Thành Nam — Q1, Q2
 
+Tôi phụ trách phân tích mối liên hệ giữa quỹ đạo và MOID ở Q1, cũng như so sánh đường kính và suất phản chiếu giữa các vùng vành đai ở Q2. Khó khăn là các nhóm vật thể khác nhau về nhiều đặc điểm cùng lúc. Tôi xử lý bằng cách phân tầng theo lớp và độ nghiêng quỹ đạo ở Q1, rồi so sánh hai vành đai trong từng tầng `H` ở Q2. Qua hai câu này, tôi học được cách giới hạn kết luận theo phạm vi dữ liệu đã phân tích và trình bày độ bất định bằng khoảng tin cậy.
+
+### Hồ Hữu Nghiêm — Q3, Q5
+
+Tôi phụ trách chuẩn hóa tỷ lệ đầy đủ theo `H` ở Q3 và so sánh hai bộ đầu vào dự đoán đường kính ở Q5. Khó khăn ở Q3 là tỷ lệ thô chịu ảnh hưởng bởi cơ cấu `H` riêng của từng nhóm. Tôi áp cùng bộ trọng số để so sánh các nhóm trên cùng cơ cấu. Ở Q5, một ca sai lớn làm MAE của Ridge B tăng mạnh, nên tôi đối chiếu MAE với MedAE và tính lại sai số trên cùng tập test đã loại ca đó. Tôi dùng ChatGPT để làm rõ cách đọc bootstrap, phân biệt MAE với bias và sắp xếp phần giải thích trong notebook.
+
+### Phùng Đức Tuấn Kiệt — Q4, Q6
+
+Tôi phụ trách ghép dữ liệu NASA/JPL để so sánh suất phản chiếu theo nhóm phổ ở Q4 và xây dựng mô hình sàng lọc vật thể quay nhanh ở Q6. Ở Q4, tôi kiểm tra khóa ghép và chỉ so sánh những khoảng đường kính có đủ mẫu C và S. Qua Q6, tôi học được rằng một danh sách có tỷ lệ chọn đúng cao vẫn có thể bỏ sót nhiều vật thể đạt điều kiện. Tôi dùng ChatGPT để trao đổi về cách tổ chức phân tích Q4 và cách so sánh các mô hình ở Q6.
+
+Các lần sử dụng LLM của nhóm được ghi trong [LLM_USAGE.md](LLM_USAGE.md).
 ## 9. References
 
 - Kaggle dataset: https://www.kaggle.com/datasets/sakhawat18/asteroid-dataset

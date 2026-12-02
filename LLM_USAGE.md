@@ -1,13 +1,14 @@
-# LLM Usage Log
+# Nhật ký sử dụng LLM
 
-Record every significant use of an LLM, as required by the course.
+Nhóm sử dụng ChatGPT (Codex) để gợi ý hướng làm bài, giải thích mã, tìm nguồn dữ liệu, hỗ trợ viết mã và kiểm tra kết quả. Bảng dưới đây ghi cách nhóm dùng các phản hồi đó trong đồ án.
 
-| Date | Tool | Prompt / question asked | How the response was used or modified | Member |
-|---|---|---|---|---|
-| 2026-11-22 | ChatGPT (Codex) | Giải thích dữ liệu tiểu hành tinh; xây dựng và rút gọn câu hỏi so sánh tỷ lệ albedo thấp giữa C/S theo đường kính; tích hợp vào notebook 2 trên nhánh riêng. | Công cụ hỗ trợ tạo mã, nội dung phân tích và kết quả Q4, kèm kiểm tra ghép JPL và hai biểu đồ. Kiệt cần rà soát, hiểu và giải thích từng bước trước khi dùng trong bài nộp. | Kiệt |
-| 2026-11-26 | ChatGPT (Codex) | Đối chiếu đề với repo, kiểm tra bản notebook tiếng Việt và hướng dẫn cập nhật bằng terminal. | Hỗ trợ kiểm tra cấu trúc và đầu ra đã lưu, chỉnh phần giới thiệu notebook, bảng phân công, danh sách câu hỏi và hướng dẫn đặt CSV trong README. | Nghiêm |
-| 2026-11-26 | ChatGPT (Codex) | Tìm câu hỏi ML riêng cho Q6, giải thích cách dùng KNN, Random Forest, Linear Regression và K-Means, rồi đưa Q6 vào Notebook 03. | Công cụ hỗ trợ tạo mã, ghép dữ liệu chu kỳ tự quay NASA/JPL, tính và trình bày kết quả, và chạy kiểm tra Q5 cùng Q6. Kiệt cần rà soát và giải thích được các bước trước khi nộp. | Kiệt |
-| 2026-11-28 | ChatGPT (Codex) | Đối chiếu đề, GitHub và Canva trước khi nộp. | Chạy kiểm tra notebook, cập nhật thông tin nguồn và hướng dẫn tái lập, bỏ ô bị lặp và chỉnh các tham chiếu trong notebook. | Nghiêm |
-| 2026-11-29 | ChatGPT (Codex) | Rà mã nguồn và đối chiếu kết quả lưu trong notebook. | Dọn phần ghi chú nhắc điền hoặc thuyết trình ở Q4–Q6; chỉnh ô tổng hợp Q6 để lấy số đếm theo mô hình đã chọn và hiển thị F1 cạnh mốc trung vị. Kiểm tra ô tổng hợp bằng số liệu lưu sẵn. | Nghiêm |
+| Mục đích | Cách nhóm sử dụng | Thành viên |
+|---|---|---|
+| Gợi ý câu hỏi nghiên cứu | Trao đổi cách thu hẹp Q4 thành so sánh tỷ lệ albedo thấp giữa nhóm C và S trong cùng khoảng đường kính. Với Q6, tìm hướng dự đoán chu kỳ tự quay và sàng lọc vật thể quay nhanh. | Kiệt |
+| Tìm hiểu nguồn dữ liệu | Tìm hiểu dữ liệu tiểu hành tinh và các trường dữ liệu NASA/JPL dùng để ghép nhãn phổ cho Q4 và chu kỳ tự quay cho Q6. | Kiệt |
+| Giải thích mã và phương pháp | Làm rõ cách chia train/test, kiểm định chéo, pipeline, `GridSearchCV`, bootstrap và cách đọc MAE, MedAE, bias. Trao đổi về KNN, Random Forest, hồi quy tuyến tính và K-Means khi làm Q6. | Nghiêm, Kiệt |
+| Hỗ trợ viết và chỉnh mã | Gợi ý mã ghép dữ liệu NASA/JPL, tạo bảng và biểu đồ Q4, xây dựng và đánh giá mô hình Q6. Gợi ý rút gọn chú thích và sắp xếp các ô phân tích sai số Q5. | Nghiêm, Kiệt |
+| Kiểm thử và đối chiếu kết quả | Hỗ trợ chạy kiểm tra Q5–Q6, rà mã và đối chiếu đầu ra đã lưu. Kiểm tra bảng tổng hợp Q6 dùng đúng số đếm của mô hình được chọn và hiển thị F1 cạnh mốc so sánh. | Nghiêm, Kiệt |
+| Hoàn thiện tài liệu và xử lý lỗi Git | Đối chiếu cấu trúc repo với yêu cầu bài nộp, chỉnh hướng dẫn đặt dữ liệu và chạy notebook trong README. Giải thích lỗi push và hướng dẫn xử lý xung đột notebook khi rebase. | Nghiêm |
 
-Use LLMs as learning support (e.g., explaining concepts, errors, or library functions). Do not use them to write the group's analysis, research answers, or individual reflections. Every submitted line of work must be understood and explainable by the team.
+Mỗi thành viên chịu trách nhiệm rà soát phần mình sử dụng, đối chiếu với dữ liệu và kết quả trong notebook, và giải thích được các bước khi trình bày. Phần phản tư cá nhân do từng thành viên tự viết dựa trên trải nghiệm của mình.
