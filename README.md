@@ -28,7 +28,7 @@ SHA-256  022037701b45bf61f090078715d1318324189683400c10bc4aae8b71081b835e  datas
 
 ## 3. Research questions
 
-The assignment requires **2 × n questions**, where n is the number of team members. At least one question must be answered using a machine-learning model.
+Đồ án yêu cầu nhóm đặt ra 2 × n câu hỏi, trong đó n là số thành viên của nhóm. Ít nhất một câu hỏi phải được trả lời bằng mô hình học máy.
 
 | Câu | Câu hỏi | Loại | Phụ trách | Tiêu chí | Notebook |
 |---|---|---|---|---|---|
@@ -41,25 +41,22 @@ The assignment requires **2 × n questions**, where n is the number of team memb
 
 ### Non-ML depth checklist
 
-Each Non-ML question must clearly use at least two criteria, and the questions together must cover at least four of these six criteria:
-
-- D1 – Combining data
-- D2 – Reshaping & time
-- D3 – Derived variables
-- D4 – Controlling for a confounder
-- D5 – Quantifying uncertainty
-- D6 – Robustness check
-
-### ML question checklist
-
-- Define a prediction task, intended user, target, and prediction-time features.
-- Identify and exclude leakage columns.
-- Choose an appropriate train/test split (time-based or group-based where appropriate).
-- Compare at least two ML models and one trivial baseline.
-- Put preprocessing inside a scikit-learn Pipeline.
-- Tune with cross-validation on the training set only.
-- Evaluate on the test set once using justified metrics.
-- Analyse errors and interpret the model.
+Mỗi câu hỏi không dùng học máy phải thể hiện rõ việc áp dụng ít nhất 2 tiêu chí. Xét chung, các câu hỏi này phải bao quát ít nhất 4 trong 6 tiêu chí sau:
+- D1 – Kết hợp dữ liệu
+- D2 – Định hình lại dữ liệu và xử lý yếu tố thời gian
+- D3 – Tạo biến dẫn xuất
+- D4 – Kiểm soát biến gây nhiễu
+- D5 – Định lượng độ bất định
+- D6 – Kiểm tra độ vững của kết quả
+Danh sách yêu cầu cho câu hỏi học máy
+- Xác định bài toán dự đoán, đối tượng sử dụng, biến mục tiêu và các đặc trưng có sẵn tại thời điểm dự đoán.
+- Xác định và loại bỏ các cột gây rò rỉ dữ liệu.
+- Chọn cách chia tập huấn luyện và tập kiểm thử phù hợp, chẳng hạn chia theo thời gian hoặc theo nhóm khi cần.
+- So sánh ít nhất 2 mô hình học máy và 1 phương án cơ sở đơn giản.
+- Đưa các bước tiền xử lý vào Pipeline của scikit-learn.
+- Tinh chỉnh siêu tham số bằng kiểm định chéo, chỉ sử dụng tập huấn luyện.
+- Chỉ đánh giá trên tập kiểm thử một lần và giải thích lý do chọn các chỉ số đánh giá.
+- Phân tích sai số và diễn giải mô hình.
 
 ## 4. Repository structure
 
